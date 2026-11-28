@@ -69,6 +69,21 @@ button:focus-visible{outline:3px solid var(--moon);outline-offset:3px}
 #lamp:hover{transform:translateY(-2px)}
 #lamp.off{background:rgba(255,241,196,.14);color:var(--moon);box-shadow:none}
 #again{padding:12px 18px;border-radius:999px;border:1px solid rgba(255,247,251,.3);background:transparent;color:var(--ink-soft);font-weight:600;font-size:14px}
+/* Thought bubble "Đạt": trail dots pop in from the title, then the bubble; it keeps glowing when the lamp is off */
+.title-wrap{position:relative}
+#thought{position:absolute;right:0;bottom:92%;pointer-events:none;animation:drift 4.5s ease-in-out infinite}
+#thought i,#thought .bub{opacity:0;transform:scale(0);animation:pop .5s cubic-bezier(.2,1.6,.4,1) forwards}
+#thought i{position:absolute;border-radius:50%;background:#fff7fb;box-shadow:0 0 14px rgba(255,190,220,.8)}
+#thought .d1{width:9px;height:9px;left:-14px;bottom:-30px;animation-delay:var(--d,2s)}
+#thought .d2{width:15px;height:15px;left:2px;bottom:-14px;animation-delay:calc(var(--d,2s) + .3s)}
+#thought .bub{position:relative;display:block;padding:8px 26px 10px;border-radius:999px;background:#fff7fb;color:var(--plum);
+  font-family:var(--f-display);font-weight:800;font-size:clamp(22px,5vw,34px);line-height:1.1;
+  box-shadow:0 0 34px rgba(255,190,220,.8),0 6px 20px rgba(40,25,90,.4);animation-duration:.7s;animation-delay:calc(var(--d,2s) + .6s)}
+#thought .bub::before,#thought .bub::after{content:"";position:absolute;z-index:-1;background:inherit;border-radius:50%}
+#thought .bub::before{width:46%;height:78%;left:12%;top:-34%}
+#thought .bub::after{width:34%;height:62%;right:12%;top:-24%}
+@keyframes drift{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@media (prefers-reduced-motion:reduce){#thought{animation:none}}
 [hidden]{display:none!important}
 @media (max-width:420px){.chip{font-size:12px;padding:6px 11px}#hint{font-size:13px}}
 </style>
@@ -87,7 +102,10 @@ button:focus-visible{outline:3px solid var(--moon);outline-offset:3px}
   <div id="hint">Chạm hoặc vuốt qua đám mây để thổi nó bay đi</div>
 </div>
 <div id="ending" hidden>
-  <h1 id="endTitle"></h1>
+  <div class="title-wrap">
+    <h1 id="endTitle"></h1>
+    <div id="thought" role="img" aria-label="Bong bóng suy nghĩ: Đạt"><i class="d1"></i><i class="d2"></i><span class="bub">Đạt</span></div>
+  </div>
   <p id="endSub">Mây đi hết rồi. Có heo canh giấc cho Lam nè.</p>
   <div class="btns" id="endBtns">
     <button id="lamp">Tắt đèn</button>
@@ -464,6 +482,7 @@ function showEnding(){
   Array.from(TITLE).forEach((ch, k) => { const s = document.createElement("span"); s.textContent = ch === " " ? " " : ch; s.style.animationDelay = (k*.07) + "s"; endTitle.appendChild(s); });
   document.getElementById("endSub").style.animationDelay = (TITLE.length*.07 + .3) + "s";
   document.getElementById("endBtns").style.animationDelay = (TITLE.length*.07 + .9) + "s";
+  document.getElementById("thought").style.setProperty("--d", (TITLE.length*.07 + .4) + "s");
   ending.hidden = false; leftEl.style.opacity = 0; dotsEl.style.opacity = 0;
 }
 lampBtn.addEventListener("click", () => {
