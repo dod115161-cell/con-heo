@@ -470,19 +470,19 @@ function blow(g, dx, dy){
   g.children.forEach(p => { if (p.userData.v){ p.userData.v.set((Math.random() - .5)*3 + p.position.x*1.5, (Math.random() - .5)*3 + p.position.y*1.5, (Math.random() - .5)*2); } });
   hint.classList.add("gone");
   praise(g); burst(u.base); chime(u.i); renderDots();
-  if (blownCount === N) endTimer = setTimeout(showEnding, 2600);
+  if (blownCount === N) endTimer = setTimeout(showEnding, 900);
 }
 
 /* ---------- ending ---------- */
 const ending = document.getElementById("ending"), endTitle = document.getElementById("endTitle"), lampBtn = document.getElementById("lamp");
-const TITLE = "Chúc Lam ngủ thật ngon";
+const TITLE = "Chúc Lam ngủ thật ngon, mơ…", STEP = .04;
 let dimTarget = 0, dim = 0;
 function showEnding(){
   endTitle.innerHTML = "";
-  Array.from(TITLE).forEach((ch, k) => { const s = document.createElement("span"); s.textContent = ch === " " ? " " : ch; s.style.animationDelay = (k*.07) + "s"; endTitle.appendChild(s); });
-  document.getElementById("endSub").style.animationDelay = (TITLE.length*.07 + .3) + "s";
-  document.getElementById("endBtns").style.animationDelay = (TITLE.length*.07 + .9) + "s";
-  document.getElementById("thought").style.setProperty("--d", (TITLE.length*.07 + .4) + "s");
+  Array.from(TITLE).forEach((ch, k) => { const s = document.createElement("span"); s.textContent = ch === " " ? " " : ch; s.style.animationDelay = (k*STEP) + "s"; endTitle.appendChild(s); });
+  document.getElementById("endSub").style.animationDelay = (TITLE.length*STEP + .3) + "s";
+  document.getElementById("endBtns").style.animationDelay = (TITLE.length*STEP + .9) + "s";
+  document.getElementById("thought").style.setProperty("--d", (TITLE.length*STEP + .2) + "s");
   ending.hidden = false; leftEl.style.opacity = 0; dotsEl.style.opacity = 0;
 }
 lampBtn.addEventListener("click", () => {
